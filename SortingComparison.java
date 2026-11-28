@@ -1,4 +1,3 @@
-
 import java.util.Random;
 
 public class SortingComparison {
@@ -103,69 +102,104 @@ public class SortingComparison {
     // Main method
     public static void main(String[] args) {
 
-        int size = 5000;
+    int[] sizes = {100, 1000, 5000, 10000, 20000};
+    int repetitions = 10;
 
-        int[] original = new int[size];
+    Random random = new Random(42);
 
-        Random random = new Random(42);
+    System.out.println("SORTING PERFORMANCE ANALYSIS");
+    System.out.println("Warm-up completed before testing");
+    System.out.println("Average time over " + repetitions + " runs");
+    System.out.println("------------------------------------------");
 
-        // Generate random numbers
-        for (int i = 0; i < size; i++) {
-            original[i] = random.nextInt(100000);
+    // JVM warm-up
+    int[] warmup = new int[1000];
+
+    for (int i = 0; i < warmup.length; i++) {
+        warmup[i] = random.nextInt(100000);
+    }
+
+    int[] warmBubble = warmup.clone();
+    int[] warmMerge = warmup.clone();
+    int[] warmQuick = warmup.clone();
+
+    bubbleSort(warmBubble);
+    mergeSort(warmMerge, 0, warmMerge.length - 1);
+    quickSort(warmQuick, 0, warmQuick.length - 1);
+
+    System.out.println("JVM Warm-up: Completed");
+
+    // Test different input sizes
+    for (int size : sizes) {
+
+        long bubbleTotal = 0;
+        long mergeTotal = 0;
+        long quickTotal = 0;
+
+        boolean allCorrect = true;
+
+        for (int run = 0; run < repetitions; run++) {
+
+            int[] original = new int[size];
+
+            // Generate random numbers
+            for (int i = 0; i < size; i++) {
+                original[i] = random.nextInt(100000);
+            }
+
+            // Create identical copies
+            int[] bubble = original.clone();
+            int[] merge = original.clone();
+            int[] quick = original.clone();
+
+            // Measure Bubble Sort
+            long start = System.nanoTime();
+            bubbleSort(bubble);
+            bubbleTotal += System.nanoTime() - start;
+
+            // Measure Merge Sort
+            start = System.nanoTime();
+            mergeSort(merge, 0, merge.length - 1);
+            mergeTotal += System.nanoTime() - start;
+
+            // Measure Quick Sort
+            start = System.nanoTime();
+            quickSort(quick, 0, quick.length - 1);
+            quickTotal += System.nanoTime() - start;
+
+            // Verify correctness
+            if (!isSorted(bubble) ||
+                !isSorted(merge) ||
+                !isSorted(quick)) {
+                allCorrect = false;
+            }
         }
 
-        // Create identical copies
-        int[] bubble = original.clone();
-        int[] merge = original.clone();
-        int[] quick = original.clone();
+        // Calculate average time
+        double bubbleAverage =
+            bubbleTotal / (double) repetitions / 1_000_000.0;
 
-        // Measure Bubble Sort
-        long start = System.nanoTime();
+        double mergeAverage =
+            mergeTotal / (double) repetitions / 1_000_000.0;
 
-        bubbleSort(bubble);
+        double quickAverage =
+            quickTotal / (double) repetitions / 1_000_000.0;
 
-        long end = System.nanoTime();
+        // Display results
+        System.out.println("\nInput Size: " + size);
 
-        double bubbleTime = (end - start) / 1_000_000.0;
+        System.out.println("Bubble Sort Average: "
+                + bubbleAverage + " ms");
 
-        // Measure Merge Sort
-        start = System.nanoTime();
+        System.out.println("Merge Sort Average: "
+                + mergeAverage + " ms");
 
-        mergeSort(merge, 0, merge.length - 1);
+        System.out.println("Quick Sort Average: "
+                + quickAverage + " ms");
 
-        end = System.nanoTime();
+        System.out.println("All Sorting Correct: " + allCorrect);
+    }
 
-        double mergeTime = (end - start) / 1_000_000.0;
-
-        // Measure Quick Sort
-        start = System.nanoTime();
-
-        quickSort(quick, 0, quick.length - 1);
-
-        end = System.nanoTime();
-
-        double quickTime = (end - start) / 1_000_000.0;
-
-        // Display performance results
-        System.out.println("SORTING PERFORMANCE ANALYSIS");
-
-        System.out.println("Input Size: " + size);
-
-        System.out.println("Bubble Sort: " + bubbleTime + " ms");
-
-        System.out.println("Merge Sort: " + mergeTime + " ms");
-
-        System.out.println("Quick Sort: " + quickTime + " ms");
-
-        // Verify sorting correctness
-        System.out.println("\nSORTING CORRECTNESS CHECK");
-
-        System.out.println("Bubble Sort Correct: " + isSorted(bubble));
-
-        System.out.println("Merge Sort Correct: " + isSorted(merge));
-
-        System.out.println("Quick Sort Correct: " + isSorted(quick));
-
-        System.out.println("\nAll algorithms completed.");
+    System.out.println("\nPerformance Analysis Completed!");
     }
 }
