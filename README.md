@@ -97,3 +97,4 @@ Average execution time over 10 runs after JVM warm-up.
 - Identical input data was used for all three algorithms within each run.
 - Results may vary depending on the system and JVM environment.
 
+![Sorting Algorithm Performance Comparison](sorting_algorithm_performance.png_20261128_195415_0000.png)
