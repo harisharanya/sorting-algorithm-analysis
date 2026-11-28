@@ -18,40 +18,58 @@ public class SortingComparison {
     static void mergeSort(int[] a, int left, int right) {
         if (left < right) {
             int mid = (left + right) / 2;
-
             mergeSort(a, left, mid);
             mergeSort(a, mid + 1, right);
-
             merge(a, left, mid, right);
         }
     }
 
     static void merge(int[] a, int left, int mid, int right) {
         int[] temp = new int[right - left + 1];
-
-        int i = left;
-        int j = mid + 1;
-        int k = 0;
+        int i = left, j = mid + 1, k = 0;
 
         while (i <= mid && j <= right) {
-            if (a[i] <= a[j]) {
-                temp[k++] = a[i++];
-            } else {
-                temp[k++] = a[j++];
-            }
+            if (a[i] <= a[j]) temp[k++] = a[i++];
+            else temp[k++] = a[j++];
         }
 
-        while (i <= mid) {
-            temp[k++] = a[i++];
-        }
-
-        while (j <= right) {
-            temp[k++] = a[j++];
-        }
+        while (i <= mid) temp[k++] = a[i++];
+        while (j <= right) temp[k++] = a[j++];
 
         for (i = 0; i < temp.length; i++) {
             a[left + i] = temp[i];
         }
+    }
+
+    // Quick Sort
+    static void quickSort(int[] a, int low, int high) {
+        if (low < high) {
+            int pivotIndex = partition(a, low, high);
+
+            quickSort(a, low, pivotIndex - 1);
+            quickSort(a, pivotIndex + 1, high);
+        }
+    }
+
+    // Partition method
+    static int partition(int[] a, int low, int high) {
+        int pivot = a[high];
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+            if (a[j] <= pivot) {
+                i++;
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+
+        int temp = a[i + 1];
+        a[i + 1] = a[high];
+        a[high] = temp;
+
+        return i + 1;
     }
 
     public static void main(String[] args) {
@@ -60,9 +78,11 @@ public class SortingComparison {
 
         int[] bubble = original.clone();
         int[] merge = original.clone();
+        int[] quick = original.clone();
 
         bubbleSort(bubble);
         mergeSort(merge, 0, merge.length - 1);
+        quickSort(quick, 0, quick.length - 1);
 
         System.out.println("Original Array:");
         printArray(original);
@@ -72,6 +92,9 @@ public class SortingComparison {
 
         System.out.println("Merge Sort:");
         printArray(merge);
+
+        System.out.println("Quick Sort:");
+        printArray(quick);
     }
 
     static void printArray(int[] a) {
