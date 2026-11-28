@@ -23,13 +23,16 @@ Bubble Sort| O(n)| O(n²)| O(n²)
 Merge Sort| O(n log n)| O(n log n)| O(n log n)
 Quick Sort| O(n log n)| O(n log n)| O(n²)
 
-Features
+## Features
 
-- Generates 5,000 random numbers.
-- Uses identical input data for all algorithms.
-- Measures execution time using "System.nanoTime()".
+- Tests multiple input sizes: 100, 1,000, 5,000, 10,000 and 20,000.
+- Uses identical input data for all three algorithms in each run.
+- Performs JVM warm-up before benchmarking.
+- Runs each input size 10 times and calculates average execution time.
+- Measures execution time using System.nanoTime().
 - Checks whether each sorting algorithm produces correctly sorted output.
 - Displays performance comparison results.
+
 
 Sample Output
 
@@ -51,11 +54,10 @@ Note: Execution times are from one sample run and may vary depending on the syst
 
 Key Findings
 
-- Bubble Sort generally takes more time for large inputs.
+- Quick Sort showed the lowest average execution time in these benchmark results.
+- Bubble Sort generally takes more time as input size increases.
 - Merge Sort provides O(n log n) time complexity in all cases.
-- Quick Sort performed fastest in the sample run.
-- All three algorithms passed the sorted-order verification check.
-
+- All three algorithms passed sorted-order verification.
 How to Run
 
 1. Clone or download this repository.
@@ -68,3 +70,20 @@ Author
 P. Hari Sharanya
 
 B.Tech Computer Science and Engineering Student
+## Latest Performance Results
+
+| Input Size | Bubble Sort (ms) | Merge Sort (ms) | Quick Sort (ms) |
+|---|---:|---:|---:|
+| 100 | 0.036153 | 0.017012 | 0.010432 |
+| 1000 | 0.920784 | 0.0963948 | 0.0827021 |
+| 5000 | 63.5168078 | 5.3371237 | 0.3455109 |
+| 10000 | 192.6727834 | 8.7457262 | 4.3672786 |
+| 20000 | 538.8172385 | 6.4497603 | 1.4276379 |
+
+### Benchmark Details
+
+- JVM warm-up completed before testing.
+- Each input size was tested over 10 runs.
+- Average execution time was calculated.
+- All three sorting algorithms passed sorted-order verification.
+- Results may vary depending on the system and JVM environment.
