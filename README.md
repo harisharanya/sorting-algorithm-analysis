@@ -97,10 +97,3 @@ Average execution time over 10 runs after JVM warm-up.
 - Identical input data was used for all three algorithms within each run.
 - Results may vary depending on the system and JVM environment.
 
-## Performance Comparison Graph
-
-![Sorting Algorithm Performance Comparison](sorting_algorithm_performance.png)
-
-The graph compares the average execution times of Bubble Sort, Merge Sort and Quick Sort for different input sizes.
-
-Note: The Y-axis uses a logarithmic scale to make the differences between algorithms easier to see.
