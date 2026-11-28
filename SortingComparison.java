@@ -1,28 +1,32 @@
-public static void main(String[] args) {
 
-    int[] numbers = {45, 12, 89, 23, 5};
+public class SortingComparison {
 
-    System.out.println("Before Sorting:");
+    public static void main(String[] args) {
 
-    for (int n : numbers) {
-        System.out.print(n + " ");
-    }
+        int[] numbers = {45, 12, 89, 23, 5};
 
-    // Bubble Sort
-    for (int i = 0; i < numbers.length - 1; i++) {
-        for (int j = 0; j < numbers.length - i - 1; j++) {
+        System.out.println("Before Sorting:");
 
-            if (numbers[j] > numbers[j + 1]) {
-                int temp = numbers[j];
-                numbers[j] = numbers[j + 1];
-                numbers[j + 1] = temp;
+        for (int n : numbers) {
+            System.out.print(n + " ");
+        }
+
+        // Bubble Sort
+        for (int i = 0; i < numbers.length - 1; i++) {
+            for (int j = 0; j < numbers.length - i - 1; j++) {
+
+                if (numbers[j] > numbers[j + 1]) {
+                    int temp = numbers[j];
+                    numbers[j] = numbers[j + 1];
+                    numbers[j + 1] = temp;
+                }
             }
         }
-    }
 
-    System.out.println("\nAfter Sorting:");
+        System.out.println("\nAfter Sorting:");
 
-    for (int n : numbers) {
-        System.out.print(n + " ");
+        for (int n : numbers) {
+            System.out.print(n + " ");
+        }
     }
 }
