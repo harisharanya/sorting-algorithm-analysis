@@ -1,4 +1,6 @@
 
+import java.util.Random;
+
 public class SortingComparison {
 
     // Bubble Sort
@@ -29,8 +31,11 @@ public class SortingComparison {
         int i = left, j = mid + 1, k = 0;
 
         while (i <= mid && j <= right) {
-            if (a[i] <= a[j]) temp[k++] = a[i++];
-            else temp[k++] = a[j++];
+            if (a[i] <= a[j]) {
+                temp[k++] = a[i++];
+            } else {
+                temp[k++] = a[j++];
+            }
         }
 
         while (i <= mid) temp[k++] = a[i++];
@@ -45,7 +50,6 @@ public class SortingComparison {
     static void quickSort(int[] a, int low, int high) {
         if (low < high) {
             int pivotIndex = partition(a, low, high);
-
             quickSort(a, low, pivotIndex - 1);
             quickSort(a, pivotIndex + 1, high);
         }
@@ -72,35 +76,49 @@ public class SortingComparison {
         return i + 1;
     }
 
+    // Main method
     public static void main(String[] args) {
 
-        int[] original = {45, 12, 89, 23, 5};
+        int size = 5000;
+        int[] original = new int[size];
+
+        Random random = new Random(42);
+
+        // Generate random numbers
+        for (int i = 0; i < size; i++) {
+            original[i] = random.nextInt(100000);
+        }
 
         int[] bubble = original.clone();
         int[] merge = original.clone();
         int[] quick = original.clone();
 
+        // Measure Bubble Sort
+        long start = System.nanoTime();
         bubbleSort(bubble);
+        long end = System.nanoTime();
+        double bubbleTime = (end - start) / 1_000_000.0;
+
+        // Measure Merge Sort
+        start = System.nanoTime();
         mergeSort(merge, 0, merge.length - 1);
+        end = System.nanoTime();
+        double mergeTime = (end - start) / 1_000_000.0;
+
+        // Measure Quick Sort
+        start = System.nanoTime();
         quickSort(quick, 0, quick.length - 1);
+        end = System.nanoTime();
+        double quickTime = (end - start) / 1_000_000.0;
 
-        System.out.println("Original Array:");
-        printArray(original);
+        // Display results
+        System.out.println("SORTING PERFORMANCE ANALYSIS");
+        System.out.println("Input Size: " + size);
 
-        System.out.println("Bubble Sort:");
-        printArray(bubble);
+        System.out.println("Bubble Sort: " + bubbleTime + " ms");
+        System.out.println("Merge Sort: " + mergeTime + " ms");
+        System.out.println("Quick Sort: " + quickTime + " ms");
 
-        System.out.println("Merge Sort:");
-        printArray(merge);
-
-        System.out.println("Quick Sort:");
-        printArray(quick);
-    }
-
-    static void printArray(int[] a) {
-        for (int n : a) {
-            System.out.print(n + " ");
-        }
-        System.out.println();
+        System.out.println("\nAll algorithms completed.");
     }
 }
